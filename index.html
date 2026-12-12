@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper Line Studio | Custom Minecraft mods and plugins</title>
+<meta name="description" content="Custom Minecraft mods (Fabric, NeoForge, Forge) and server plugins (Paper, Spigot, Purpur), plus datapacks, resource packs and build designs. Tested on a real server before delivery.">
+<meta property="og:title" content="Copper Line Studio | Custom Minecraft mods and plugins">
+<meta property="og:description" content="Mods for Fabric, NeoForge and Forge. Plugins for Paper, Spigot and Purpur. Tested on a real server before you get it.">
+<meta property="og:image" content="hub.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#13171c;--panel:#1b2128;--line:#2a323b;--ink:#f2ede6;--soft:#b9b3aa;--cu:#e0803f;--pr:#3fb6ad;--am:#a07ae6;--gr:#4cbb63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block;border-radius:6px}
+a{color:var(--cu)}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:900}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#13171ce8;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-weight:900;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b i{width:18px;height:18px;border:4px solid var(--ink);border-radius:50%}
+nav a{color:var(--soft);text-decoration:none;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:var(--soft)}
+.lines{display:flex;gap:8px;margin:0 0 22px}
+.lines span{height:8px;width:44px;border-radius:4px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--cu);color:#1a0f07}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--pr);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.stats div{background:var(--bg);padding:22px max(2vw,14px)}
+.stats strong{display:block;font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--cu);line-height:1}
+.stats span{color:var(--soft);font-size:15px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:clamp(40px,6vw,80px)}
+.feat .pics{display:grid;gap:12px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;margin:0 6px 10px 0;background:var(--panel);color:var(--soft);border:1px solid var(--line)}
+ul.pts{padding-left:1.1em;margin:0 0 1em}
+ul.pts li{margin-bottom:.35em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card p{color:var(--soft);font-size:15.5px;margin:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+figure img{aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%;background:#f3f1ec}
+figure.plain{padding:0;background:none;border:0}figure.plain figcaption{font-size:14px;color:var(--soft);padding:6px 2px 0;font-weight:400}
+figure.sky img{object-fit:contain;object-position:center;background:#9cc3ea}
+figcaption{font-weight:500;padding:10px 4px 2px}
+.case{background:#0e1216;border-block:1px solid var(--line)}
+.case .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.bar{margin:14px 0}
+.bar label{display:flex;justify-content:space-between;font-weight:500;font-size:15px;color:var(--soft)}
+.bar div{height:34px;border-radius:6px;margin-top:6px;display:flex;align-items:center;padding-left:12px;font-weight:900;color:#140c06}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:20px 18px 20px 0;border-bottom:1px solid var(--line)}
+.svc h3{display:flex;gap:10px;align-items:center}
+.svc h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.svc p{color:var(--soft);font-size:15.5px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{border-top:4px solid var(--pr);padding-top:14px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps p{color:var(--soft);font-size:15.5px}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--line);padding-left:12px;margin-top:18px}
+.contact{background:var(--cu);color:#1a0f07}
+.contact p{color:#2b1809}
+.contact .btn{background:#1a0f07;color:var(--ink)}
+.contact .btn.alt{background:transparent;color:#1a0f07;border-color:#1a0f07}
+.plat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:8px}
+.plat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.plat b{display:block;font-size:18px;margin-bottom:6px}
+.plat p{color:var(--soft);font-size:15.5px;margin:0}
+.chips{margin-top:10px}
+nav b img{width:26px;height:26px;border-radius:6px}
+footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(max-width:860px){.hero,.feat,.case .cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><img src="logo.png" alt="" width="26" height="26">Copper Line Studio</b><a href="#platforms">What I build on</a><a href="#work">Work</a><a href="#designs">Designs</a><a href="#fix">Lag fix</a><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <div class="lines"><span style="background:var(--cu)"></span><span style="background:var(--gr)"></span><span style="background:var(--pr)"></span><span style="background:var(--am)"></span></div>
+    <h1>Minecraft mods, plugins and builds that work on day one</h1>
+    <p>Mods for Fabric, NeoForge and Forge. Plugins for Paper, Spigot and Purpur servers. Datapacks and resource packs too. Every piece is designed first, then built and tested on a separate test server before it goes near your world, with a backup and an undo for every change.</p>
+    <div class="btns"><a class="btn" href="#contact">Ask for a quote</a><a class="btn alt" href="#work">See the work</a></div>
+  </div>
+  <img src="hub.jpg" alt="Rendered poster of an underground metro hub built in Minecraft: a round stone hall with a copper pillar, a pool and four coloured line exits" width="1600" height="1000">
+</div></header>
+
+<section class="stats" aria-label="Numbers">
+  <div><strong>266</strong><span>in-world map boards that keep themselves up to date</span></div>
+  <div><strong>121</strong><span>ready-made tunnel pieces in Rail Kit</span></div>
+  <div><strong>10+</strong><span>mods, plugins and add-ons running on a live server</span></div>
+  <div><strong>95 → 8</strong><span>map downloads at one map wall, before and after the lag fix</span></div>
+</section>
+
+<section class="band" id="platforms"><div class="wrap">
+  <h2>What I build on</h2>
+  <p style="color:var(--soft)">Tell me what your server or modpack runs and I'll build for that. Not sure? I'll recommend one.</p>
+  <div class="plat">
+    <div><b>Mods</b><p>For players and modpacks: new items, blocks, menus and game mechanics.</p><div class="chips"><span class="tag">Fabric</span><span class="tag">NeoForge</span><span class="tag">Forge</span></div></div>
+    <div><b>Server plugins</b><p>For servers players join with a normal Minecraft: rules, commands, menus and admin tools. Nothing for players to install.</p><div class="chips"><span class="tag">Paper</span><span class="tag">Spigot</span><span class="tag">Purpur</span></div></div>
+    <div><b>Datapacks and resource packs</b><p>For vanilla worlds and Realms: custom crafting, timers, machines, new looks for books, items and menus.</p><div class="chips"><span class="tag">Datapack</span><span class="tag">Resource pack</span></div></div>
+    <div><b>Updates and fixes</b><p>Moving an older mod or plugin to a newer Minecraft version, or fixing one that broke.</p><div class="chips"><span class="tag">Java Edition</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <h2>Selected work</h2>
+  <p style="color:var(--soft);margin-bottom:36px">All of these run on a real multiplayer server with real players.</p>
+
+  <article class="feat">
+    <div>
+      <span class="tag">Fabric mod</span><span class="tag">Server side</span>
+      <h3 style="font-size:26px">Copper Maps: route maps that keep themselves up to date</h3>
+      <p>Players build a metro network. Copper Maps reads it, works out the lines and stations, and keeps every map board in the world correct as the network grows. Nobody redraws or rehangs anything by hand.</p>
+      <ul class="pts">
+        <li><strong>Draws the boards:</strong> five kinds of board. There's a network map with a "you are here" dot, a hub sign, a station map, a lift map and a strip for each line.</li>
+        <li><strong>Redraws them by itself:</strong> when a line is added, renamed or recoloured, the pictures change on the maps already hanging. The 266 maps hung on the server before the mod existed were taken over as they were.</li>
+        <li><strong>Places new stations sensibly:</strong> a new station goes on the big map next to the one it joins, in the direction it really lies, and never moves after that.</li>
+        <li><strong>Hangs the boards:</strong> boards go up by themselves in hubs, stations and junctions, in locked frames that can't be knocked off. It never touches a frame a player hung by hand.</li>
+        <li><strong>Matches the colours:</strong> hub platforms are repainted in the colour of the line that leaves from them.</li>
+        <li><strong>Keeps checking:</strong> it re-checks every 30 seconds after a failed hang and every 5 minutes overall. Every board is tested and photographed on a test server before release.</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure class="plain"><img src="board-network.jpg" alt="Network map board in item frames titled Copper Underground, showing four coloured lines, stations and a you-are-here dot" loading="lazy"><figcaption>The network map that hangs in every interchange, with a "you are here" dot</figcaption></figure>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+        <figure class="plain"><img src="board-hub.jpg" alt="Hub sign board for Waterfields Station with arrive, walk and ride-out steps" loading="lazy"><figcaption>The sign inside one interchange, showing which line leaves from which side</figcaption></figure>
+        <figure class="plain"><img src="board-tower.jpg" alt="Station board for Pyramid on the Water Line" loading="lazy"><figcaption>The board outside one station, showing where its line goes</figcaption></figure>
+      </div>
+      <figure class="plain"><img src="board-line.jpg" alt="Line strip board for the Central Line listing its stations" loading="lazy"><figcaption>A strip for one line, listing its stations in order</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="feat">
+    <div class="pics">
+      <figure class="plain"><img src="tunnel.jpg" alt="Inside a finished prismarine and copper tunnel stretching into the distance" loading="lazy"><figcaption>A finished tunnel on the server, built from Rail Kit pieces</figcaption></figure>
+      <figure class="plain"><img src="route-map.jpg" alt="Map of the world from above with coloured metro lines, hubs and the grand station marked" loading="lazy"><figcaption>Plan for three new lines from the main station, drawn over the real server map</figcaption></figure>
+    </div>
+    <div>
+      <span class="tag">Fabric mod</span><span class="tag">Client + server</span>
+      <h3 style="font-size:26px">Rail Kit: build a metro network from a menu</h3>
+      <p>Players press J, pick a tunnel piece and see a see-through preview of it in the world. They nudge it into place with the arrow keys, then place it in one go. Undo puts back whatever was there before.</p>
+      <ul class="pts">
+        <li>121 pieces: straights, corners, T-junctions, hubs, stations, ramps, lifts and walkways</li>
+        <li>A mini-map while placing shows what is above ground, so tunnels never break into buildings</li>
+        <li>Every placed piece is recorded, which is what Copper Maps reads to draw its maps</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="designs" style="background:#0e1216;border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Designs before blocks</h2>
+  <p style="color:var(--soft);margin-bottom:28px">Every build starts as a labelled design sheet, drawn from the real world files. The owner picks a look and changes details before anything is placed. These are a few of many: stations, hubs, lifts, platforms, sky islands and more.</p>
+  <div class="gal">
+    <figure><img src="station-plan.jpg" alt="Design sheet: brick station hall with a glass roof, outside and cutaway" loading="lazy"><figcaption>The server's main metro station, where three new lines start: brick hall with a glass roof</figcaption></figure>
+    <figure><img src="d-rotunda.jpg" alt="Design sheet: domed brick rotunda station" loading="lazy"><figcaption>The same main station as a domed rotunda, so the owner could compare styles</figcaption></figure>
+    <figure><img src="d-victorian.jpg" alt="Design sheet: Victorian terminus with clock tower and arched roof" loading="lazy"><figcaption>A third style for the main station: a Victorian terminus with lifts down to the platforms</figcaption></figure>
+    <figure><img src="d-hub-lift.jpg" alt="Cutaway design sheet showing lifts hidden inside a hub's central column" loading="lazy"><figcaption>Plan to link an existing hub to a new line below it, with the lifts hidden inside the hub's central column</figcaption></figure>
+    <figure><img src="d-hub-cutaway.jpg" alt="Cutaway render of a metro hub from above" loading="lazy"><figcaption>The hub players walk through to change between four metro lines</figcaption></figure>
+    <figure class="sky"><img src="d-ghast-tower.jpg" alt="Design render: a timber launch tower with two happy ghasts in goggles moored at the top" loading="lazy"><figcaption>A tower built round the server's mob farms, so players can launch their happy ghasts from the top</figcaption></figure>
+    <figure class="sky"><img src="d-balloons.jpg" alt="Design render: floating islands held up by red, yellow and white hot-air balloons, with a waterfall lift" loading="lazy"><figcaption>Sky islands held up by balloons, built to turn two bare mob-farm towers into a landmark</figcaption></figure>
+    <figure><img src="d-platforms.jpg" alt="Design sheet: three brick-vaulted underground platforms, one per line, each in its line colour" loading="lazy"><figcaption>Platforms under the main station: one vault per line, coloured so players can find their train</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>More mods and plugins</h2>
+  <div class="grid">
+    <div class="card"><span><span class="tag">Paper plugin</span><span class="tag">Free</span></span><h3>RulesFirst</h3><p>Players read and accept your server rules on a real in-game screen before they join. If the rules change, everyone is asked again. Keeps a record of who agreed and when, and lets Bedrock players through.</p></div>
+    <div class="card"><img src="book.jpg" alt="Minecraft book page restyled as an illuminated manuscript with a gold initial and flower border" loading="lazy"><h3>Illuminated Books</h3><p>A resource pack that turns every in-game book into a medieval manuscript page. No mod needed: players get it automatically when they join.</p></div>
+    <div class="card"><h3>Horse Chariot</h3><p>A new chariot for a popular horse mod. It has its own crafting recipe, colours matched to the horse's carpet, and armour that wears down when it's hit.</p></div>
+    <div class="card"><img src="creature-charm.jpg" alt="Creature Charm items in their own tab of the Creative menu" loading="lazy"><span><span class="tag">Fabric mod</span><span class="tag">Free</span></span><h3>Creature Charm</h3><p>Right-click any animal or mob with the charm and it no longer takes damage from its surroundings, while behaving exactly as before.</p></div>
+    <div class="card"><h3>Astro Clock</h3><p>A 25-block working clock face showing real UK time, with an 800-part walk-in engine room. It runs on a plain datapack, with no mod.</p></div>
+    <div class="card"><h3>Screen fixes</h3><p>A small client add-on that fixes another mod's menu running off the screen at large interface sizes, without changing the player's settings anywhere else.</p></div>
+  </div>
+</div></section>
+
+<section class="band case" id="fix"><div class="wrap cols">
+  <div>
+    <span class="tag">Case study</span>
+    <h2>Players kept getting kicked. The cause was the wall maps.</h2>
+    <p>Players on slower connections were being dropped from the server again and again. The server itself was running fine.</p>
+    <p>Measuring inside the game showed the cause: a 3D map mod asked for every map in view twice a second until it arrived. Each request sent the whole map (about 500 kB) again, so on a slow link one map could be sent 20 times over.</p>
+    <p>I recreated the problem on a test server with a deliberately slowed connection, then wrote a small server add-on that sends each map once, one at a time. It is now live on the server.</p>
+  </div>
+  <div>
+    <h3>Whole-map sends at one map wall (8 maps, slowed link)</h3>
+    <div class="bar"><label><span>Before the fix</span><span>95 sends, 47 MB</span></label><div style="width:100%;background:var(--cu)">95</div></div>
+    <div class="bar"><label><span>After the fix</span><span>each map sent once</span></label><div style="width:8.5%;min-width:44px;background:var(--pr)">8</div></div>
+    <p class="note">Measured on the test server with the same 8-map wall and a 400 kB/s connection.</p>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>What I can build for your server</h2>
+  <div class="svc">
+    <div><h3><i style="background:var(--cu)"></i>Custom mods and plugins</h3><p>Fabric, NeoForge or Forge mods, or Paper, Spigot and Purpur plugins: a feature your server is missing, built to your description and tested before delivery.</p></div>
+    <div><h3><i style="background:var(--pr)"></i>Lag and crash hunting</h3><p>Finding what is really slowing players down, proving it on a test copy, then fixing it.</p></div>
+    <div><h3><i style="background:var(--am)"></i>Maps and signage</h3><p>Maps, posters and signs made from your real world, including ones that update themselves.</p></div>
+    <div><h3><i style="background:var(--ink)"></i>Server setup and updates</h3><p>Moving to a new Minecraft version, auto-updating mod lists for players, and backups.</p></div>
+    <div><h3><i style="background:var(--gr)"></i>Build designs</h3><p>Labelled design sheets and ready-to-paste builds, drawn from your own world.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>How a job works</h2>
+  <div class="steps">
+    <div><b>You describe it</b><p>In your own words. I reply with what I'll build, the price and the date.</p></div>
+    <div><b>Built on a test server</b><p>Never on your live world. You get pictures or a short clip as it takes shape.</p></div>
+    <div><b>You try it</b><p>You test it on the test server and say what to change.</p></div>
+    <div><b>Goes live safely</b><p>Backup first, clear install notes, and an undo if anything looks wrong.</p></div>
+  </div>
+  <p class="note">I build with AI coding tools and check everything by hand in a real game before it ships.</p>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Tell me what your server needs</h2>
+  <p>Send a message describing the idea, your Minecraft version and your server software (or mod loader). You'll get a fixed quote back, usually within a day.</p>
+  <div class="btns"><a class="btn" href="https://www.fiverr.com/copper_line">Hire me on Fiverr</a><a class="btn alt" href="https://ko-fi.com/copperlinestudio">Commissions and tips on Ko-fi</a></div>
+</div></section>
+
+<footer><div class="wrap">Copper Line Studio. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. All pictures are from real builds and designs made for our own server. Built with the help of AI coding tools; every feature is designed, tested and checked by hand.</div></footer>
+</body>
+</html>
